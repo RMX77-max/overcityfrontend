@@ -1,0 +1,11 @@
+<svg width="320" height="116" viewBox="0 0 320 116" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Over City</title>
+  <desc id="descripcion">Logo web de Over City con simbolo naranja y gris oscuro.</desc>
+  <path d="M50 13c-16 4-28 15-34 29 6 17 20 33 39 43l11-9C52 69 41 58 35 44c4-7 11-12 20-14l-5-17Z" fill="#404040"/>
+  <path d="M66 9c-17 5-29 17-35 33 6 17 20 31 38 40l12-9C68 67 57 56 52 43c4-8 12-14 22-16l-8-18Z" fill="#4F6D7A" opacity="0.65"/>
+  <path d="M72 8c-14 4-25 15-30 28 5 16 18 29 36 37l26-22-13-6-13 11c-9-5-16-12-19-21 4-6 11-11 20-13l28 10 3-18L72 8Z" fill="#FF9933"/>
+  <text x="124" y="51" fill="#FFFFFF" font-family="Impact, Inter, Arial Black, Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="0">OVER CITY</text>
+  <text x="124" y="80" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0">GOOD</text>
+  <text x="190" y="73" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0">WORK</text>
+  <text x="190" y="88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0">GAME</text>
+</svg>

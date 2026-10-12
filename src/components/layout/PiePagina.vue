@@ -2,7 +2,7 @@
   <footer class="pie-pagina" id="contacto">
     <div class="pie-pagina__contenido">
       <section class="pie-pagina__marca">
-        <h2>{{ configuracion?.nombre_tienda || 'Mi PC Computadoras' }}</h2>
+        <h2>{{ configuracion?.nombre_tienda || 'OverCity' }}</h2>
         <p>{{ configuracion?.texto_footer || 'Catalogo tecnologico con cotizacion directa por WhatsApp.' }}</p>
       </section>
 
@@ -47,7 +47,7 @@
     </div>
 
     <div class="pie-pagina__copyright">
-      © {{ anioActual }} {{ configuracion?.nombre_tienda || 'Mi PC Computadoras' }}. Todos los derechos reservados.
+      Â© {{ anioActual }} {{ configuracion?.nombre_tienda || 'OverCity' }}. Todos los derechos reservados.
     </div>
   </footer>
 </template>
@@ -89,3 +89,4 @@ const categoriasVisibles = computed(() => {
   return categoriasOrdenadas.slice(0, 8)
 })
 </script>
+

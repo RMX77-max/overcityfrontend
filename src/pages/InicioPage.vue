@@ -1,55 +1,55 @@
-<template>
-  <q-page class="pagina-inicio">
+﻿<template>
+  <q-page class="pagina-inicio pagina-inicio--overcity">
     <q-inner-loading :showing="catalogoStore.cargando" color="primary" />
 
     <BannerPromocional :banners="bannersPrincipales" />
 
     <SeccionBannerProductos
-      etiqueta="Ofertas"
-      titulo="Ofertas imperdibles"
+      etiqueta="Promo semanal"
+      titulo="Campanas destacadas"
       :productos="productosOfertas"
-      etiqueta-banner="Banner promocional"
-      titulo-banner="Espacio para banner de ofertas"
-      descripcion-banner="Aqui ira una campana comercial junto a productos destacados."
+      etiqueta-banner="Promocion editable"
+      titulo-banner="Ofertas con presencia premium"
+      descripcion-banner="Espacio principal para temporadas, marcas o combos seleccionados por marketing."
       icono-banner="local_offer"
       variante="compacta"
       :banner="bannerOfertas"
     />
 
-    <SeccionBannerProductos
-      etiqueta="Categoria destacada"
-      titulo="Notebooks y PCs armados"
-      :productos="productosNotebooks"
-      etiqueta-banner="Banner de categoria"
-      titulo-banner="Espacio para notebooks y equipos armados"
-      descripcion-banner="Banner amplio para una familia de productos con articulos al lado."
-      icono-banner="important_devices"
-      variante="ancha"
-      :banner="bannerNotebooks"
-    />
-
-    <section
-      v-revelar="{ efecto: 'subir' }"
-      class="banner-horizontal-home"
-      :class="{ 'banner-horizontal-home--con-imagen': Boolean(bannerHorizontal?.imagen_url) }"
-    >
-      <img
-        v-if="bannerHorizontal?.imagen_url"
-        :src="bannerHorizontal.imagen_url"
-        :alt="bannerHorizontal.titulo || 'Banner horizontal'"
-      />
-      <template v-else>
-        <q-icon name="panorama_wide_angle" size="46px" />
+    <section v-revelar="{ efecto: 'subir' }" class="seccion-contenido over-editorial-home">
+      <div v-revelar="{ efecto: 'subir', retraso: 80 }" class="seccion-contenido__encabezado">
         <div>
-          <span>Banner horizontal</span>
-          <strong>Espacio para campana extendida</strong>
-          <small>Banner ancho para liquidaciones, temporadas o marcas destacadas.</small>
+          <p>Experiencia OverCity</p>
+          <h2>Compra tecnologia con criterio gamer</h2>
         </div>
-      </template>
+      </div>
+
+      <div class="over-editorial-home__grid">
+        <article
+          v-for="(bloque, indice) in bloquesEditoriales"
+          :key="bloque.titulo"
+          v-revelar="{ efecto: 'subir', retraso: 110 + indice * 70 }"
+          class="over-editorial-home__item"
+        >
+          <q-icon :name="bloque.icono" size="26px" />
+          <strong>{{ bloque.titulo }}</strong>
+          <span>{{ bloque.descripcion }}</span>
+        </article>
+      </div>
     </section>
 
-    <SeccionCategorias :categorias="categoriasInicio" />
-    <SeccionProductosPopulares :productos="productosPopularesInicio" />
+    <SeccionProductosPopulares
+      etiqueta="Mas vendidos"
+      titulo="Productos con alta rotacion"
+      :productos="productosMasVendidos"
+    />
+
+    <SeccionCategorias
+      etiqueta="Componentes"
+      titulo="Arma, mejora o completa tu setup"
+      :categorias="categoriasInicio"
+    />
+
     <SeccionUbicacion :configuracion="configuracionStore.configuracion" />
   </q-page>
 </template>
@@ -67,7 +67,7 @@ import { useConfiguracionStore } from 'src/stores/configuracionStore'
 import 'src/css/pages/inicio.css'
 
 useMeta({
-  title: 'Mi PC Computadoras | Catalogo tecnologico',
+  title: 'OverCity | Catalogo tecnologico',
   meta: {
     description: {
       name: 'description',
@@ -79,6 +79,24 @@ useMeta({
 const catalogoStore = useCatalogoStore()
 const configuracionStore = useConfiguracionStore()
 
+const bloquesEditoriales = [
+  {
+    titulo: 'Setup gamer serio',
+    descripcion: 'Componentes y perifericos pensados para rendimiento, estilo y disponibilidad real.',
+    icono: 'sports_esports',
+  },
+  {
+    titulo: 'Promos curadas',
+    descripcion: 'Campanas por temporada, marcas fuertes y ofertas visibles desde el primer scroll.',
+    icono: 'local_offer',
+  },
+  {
+    titulo: 'Cotizacion directa',
+    descripcion: 'Productos listos para consultar por WhatsApp sin friccion en el recorrido.',
+    icono: 'chat',
+  },
+]
+
 function bannersPorUbicacion(ubicacion) {
   return catalogoStore.banners
     .filter((banner) => banner.ubicacion === ubicacion)
@@ -87,31 +105,22 @@ function bannersPorUbicacion(ubicacion) {
 
 const bannersPrincipales = computed(() => bannersPorUbicacion('principal'))
 const bannerOfertas = computed(() => bannersPorUbicacion('ofertas')[0] || null)
-const bannerNotebooks = computed(() => bannersPorUbicacion('notebooks')[0] || null)
-const bannerHorizontal = computed(() => bannersPorUbicacion('horizontal')[0] || null)
 const categoriasInicio = computed(() => catalogoStore.categoriasDestacadas.slice(0, 8))
 const productosDisponibles = computed(() =>
   catalogoStore.productos.filter((producto) => producto.stock_publico?.disponible),
 )
 const productosOfertas = computed(() => {
-  const ofertas = catalogoStore.ofertas.slice(0, 8)
+  const ofertas = catalogoStore.ofertas.slice(0, 3)
 
   if (ofertas.length) return ofertas
 
   return productosDisponibles.value.slice(0, 3)
 })
-const productosNotebooks = computed(() => {
-  const portatiles = productosDisponibles.value
-    .filter((producto) => {
-      const texto = `${producto.nombre} ${producto.categoria?.nombre || ''}`.toLowerCase()
+const productosMasVendidos = computed(() => {
+  const destacados = catalogoStore.productosPopulares.slice(0, 8)
 
-      return texto.includes('laptop') || texto.includes('portatil') || texto.includes('notebook')
-    })
-    .slice(0, 2)
+  if (destacados.length) return destacados
 
-  if (portatiles.length) return portatiles
-
-  return productosDisponibles.value.slice(3, 5)
+  return productosDisponibles.value.slice(3, 11)
 })
-const productosPopularesInicio = computed(() => productosDisponibles.value.slice(5, 13))
 </script>

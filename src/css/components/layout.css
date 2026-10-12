@@ -1,7 +1,7 @@
 .encabezado-principal {
-  background: linear-gradient(90deg, #4f13d1, #5a18e8 48%, #4f13d1);
+  background: linear-gradient(90deg, #0b0b0b, #1d1d1b 45%, #ff9933);
   border-bottom: 0;
-  box-shadow: 0 10px 28px rgba(62, 18, 154, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
 .encabezado-principal__aviso {
@@ -11,8 +11,8 @@
   justify-content: center;
   gap: 34px;
   padding: 7px 16px;
-  color: #07111f;
-  background: #ffcc00;
+  color: #1d1d1b;
+  background: #ff9933;
   font-size: 13px;
   font-weight: 900;
   text-transform: uppercase;
@@ -45,15 +45,18 @@
 .encabezado-principal__marca {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 900;
-  font-size: 18px;
-  white-space: nowrap;
+  width: clamp(152px, 15vw, 205px);
+  height: 54px;
   color: white;
 }
 
-.encabezado-principal__marca .q-icon {
-  color: white;
+.encabezado-principal__logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
 }
 
 .encabezado-principal__nav,
@@ -136,7 +139,7 @@
   padding: 8px max(16px, calc((100vw - 1240px) / 2));
   overflow-x: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(20, 8, 72, 0.28);
+  background: rgba(0, 0, 0, 0.26);
   scrollbar-width: none;
 }
 
@@ -161,14 +164,14 @@
 
 .menu-categorias a.router-link-active,
 .menu-categorias a:hover {
-  color: #07111f;
+  color: #1d1d1b;
   border-color: transparent;
-  background: #ffcc00;
+  background: #ff9933;
 }
 
 .menu-categorias__todos {
   margin-left: auto;
-  color: #07111f !important;
+  color: #1d1d1b !important;
   border-color: transparent !important;
   background: white !important;
 }
@@ -281,7 +284,7 @@
 }
 
 .mega-menu__lista a:hover {
-  color: #5a18e8;
+  color: #ff9933;
 }
 
 .mega-menu__visuales {
@@ -304,7 +307,7 @@
   background:
     linear-gradient(145deg, rgba(8, 17, 31, 0.1), rgba(8, 17, 31, 0.78)),
     radial-gradient(circle at 20% 0%, rgba(45, 212, 191, 0.45), transparent 34%),
-    linear-gradient(135deg, #111827, #5a18e8);
+    linear-gradient(135deg, #111827, #ff9933);
   transform: translateY(0);
   transition:
     transform 0.2s ease,
@@ -322,7 +325,7 @@
 
 .mega-menu__tarjeta:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 32px rgba(79, 19, 209, 0.24);
+  box-shadow: 0 18px 32px rgba(255, 153, 51, 0.24);
 }
 
 .mega-menu__tarjeta:hover::before {
@@ -401,7 +404,7 @@
 
 .pie-pagina__ver-todo {
   margin-top: 12px !important;
-  color: #ffcc00 !important;
+  color: #ff9933 !important;
   font-weight: 900;
 }
 
@@ -445,5 +448,457 @@
   .pie-pagina__contenido {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+}
+
+
+
+
+/* OverCity: header y menus solidos */
+.encabezado-principal {
+  background: #1d1d1b;
+  box-shadow: 0 10px 28px rgba(29, 29, 27, 0.22);
+}
+
+.encabezado-principal__aviso {
+  color: #1d1d1b;
+  background: #ff9933;
+}
+
+.encabezado-principal__carrito,
+.encabezado-principal__whatsapp {
+  color: #ffffff !important;
+  background: #404040 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.encabezado-principal__carrito:hover,
+.encabezado-principal__whatsapp:hover {
+  color: #1d1d1b !important;
+  background: #ff9933 !important;
+  box-shadow: none;
+}
+
+.menu-categorias {
+  background: #2a2a28;
+}
+
+.menu-categorias a {
+  color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #404040;
+}
+
+.menu-categorias a.router-link-active,
+.menu-categorias a:hover,
+.menu-categorias__todos {
+  color: #1d1d1b !important;
+  border-color: #ff9933 !important;
+  background: #ff9933 !important;
+}
+
+.mega-menu__panel {
+  color: #1d1d1b;
+  background: #ffffff;
+  box-shadow: 0 28px 70px rgba(29, 29, 27, 0.18);
+}
+
+.mega-menu__lista a:hover {
+  color: #ff9933;
+}
+
+.mega-menu__tarjeta {
+  background: #404040;
+  border: 1px solid rgba(255, 153, 51, 0.35);
+  box-shadow: none;
+}
+
+.mega-menu__tarjeta::before {
+  display: none;
+}
+
+.mega-menu__tarjeta:hover {
+  border-color: #ff9933;
+  background: #4f6d7a;
+  box-shadow: 0 16px 32px rgba(29, 29, 27, 0.18);
+}
+
+.pie-pagina {
+  background: #1d1d1b;
+}
+/* OverCity: primera impresion premium, menos parecido a Mi PC */
+.encabezado-principal__aviso {
+  min-height: 30px;
+  color: #ff9933;
+  background: #10100f;
+  border-bottom: 1px solid rgba(255, 153, 51, 0.24);
+  letter-spacing: 0.04em;
+}
+
+.encabezado-principal__aviso span + span::before {
+  background: #ff9933;
+}
+
+.encabezado-principal__barra {
+  min-height: 84px;
+  gap: 24px;
+}
+
+.encabezado-principal__nav {
+  order: 3;
+  width: 100%;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 0 12px;
+}
+
+.encabezado-principal__nav > a,
+.mega-menu__disparador {
+  height: auto;
+  color: rgba(255, 255, 255, 0.82);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mega-menu {
+  height: auto;
+}
+
+.mega-menu__panel {
+  top: 126px;
+}
+
+.encabezado-principal__buscador {
+  width: min(360px, 30vw);
+}
+
+.menu-categorias {
+  min-height: 46px;
+  justify-content: center;
+  gap: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid rgba(255, 153, 51, 0.22);
+  background: #1d1d1b;
+}
+
+.menu-categorias a {
+  min-height: 46px;
+  padding: 0 18px;
+  color: rgba(255, 255, 255, 0.78);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  text-transform: uppercase;
+}
+
+.menu-categorias a.router-link-active,
+.menu-categorias a:hover {
+  color: #ff9933 !important;
+  border-bottom-color: #ff9933 !important;
+  background: transparent !important;
+}
+
+.menu-categorias__todos {
+  margin-left: 18px;
+  min-height: 34px !important;
+  padding: 0 18px !important;
+  align-self: center;
+  color: #1d1d1b !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ff9933 !important;
+}
+
+.encabezado-principal__barra {
+  flex-wrap: wrap;
+  align-content: center;
+  padding-top: 10px;
+}
+
+/* Imagenes en tarjetas visuales del mega menu */
+.mega-menu__tarjeta--con-imagen {
+  border: 0;
+  background: #111827;
+}
+
+.mega-menu__tarjeta--con-imagen::before {
+  display: none;
+}
+
+.mega-menu__tarjeta--con-imagen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(8, 17, 31, 0.04), rgba(8, 17, 31, 0.72));
+}
+
+.mega-menu__tarjeta--con-imagen img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.mega-menu__tarjeta--con-imagen:hover img {
+  transform: scale(1.08);
+}
+
+.mega-menu__tarjeta--con-imagen span {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
+}
+
+/* OverCity: toolbar premium minimalista */
+.encabezado-overcity {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+}
+
+.encabezado-overcity__barra {
+  position: relative;
+  min-height: 88px;
+  width: 100%;
+  padding: 0 clamp(24px, 3vw, 46px);
+  background: #000000;
+}
+
+.encabezado-overcity__menu {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.encabezado-overcity__marca {
+  width: clamp(170px, 15vw, 230px);
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.encabezado-overcity__logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.encabezado-overcity__nav {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 3vw, 44px);
+  transform: translateX(-50%);
+}
+
+.encabezado-overcity__nav-link {
+  height: 88px;
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.encabezado-overcity__nav-link:hover,
+.encabezado-overcity__nav-link.router-link-active,
+.encabezado-overcity__tienda:hover .encabezado-overcity__nav-link {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.encabezado-overcity__tienda {
+  height: 88px;
+  display: flex;
+  align-items: center;
+}
+
+.encabezado-overcity__mega {
+  position: fixed;
+  z-index: 40;
+  top: 76px;
+  left: 50%;
+  width: min(1128px, calc(100vw - 72px));
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 38px;
+  padding: 38px 38px 34px;
+  color: #242424;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 7px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -10px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.encabezado-overcity__tienda:hover .encabezado-overcity__mega,
+.encabezado-overcity__tienda:focus-within .encabezado-overcity__mega {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.encabezado-overcity__mega-seccion + .encabezado-overcity__mega-seccion {
+  padding-left: 38px;
+  border-left: 1px solid rgba(17, 24, 39, 0.12);
+}
+
+.encabezado-overcity__mega-titulo,
+.encabezado-overcity__mega-subtitulo {
+  margin: 0 0 18px;
+  color: #8b8b8b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.encabezado-overcity__mega-subtitulo {
+  margin: 14px 0 6px;
+}
+
+.encabezado-overcity__mega-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.encabezado-overcity__mega-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.encabezado-overcity__mega-item {
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: #252525;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.18;
+  transition:
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.encabezado-overcity__mega-item:hover {
+  color: #ff9933;
+  transform: translateX(3px);
+}
+
+.encabezado-overcity__mega-icono {
+  width: 28px;
+  height: 28px;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.encabezado-overcity__acciones {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.encabezado-overcity__buscar-boton {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  color: #ffffff;
+  background: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.encabezado-overcity__buscar-boton:hover {
+  background: #ff9933;
+  color: #111111;
+  transform: translateY(-1px);
+}
+
+.encabezado-overcity__busqueda {
+  position: absolute;
+  z-index: 45;
+  right: clamp(24px, 3vw, 46px);
+  top: 74px;
+  width: min(360px, calc(100vw - 48px));
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 999px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+}
+
+.encabezado-overcity__busqueda .q-field__control {
+  color: #111111;
+}
+
+@media (max-width: 1024px) {
+  .encabezado-overcity__nav-link {
+    font-size: 18px;
+  }
+
+  .encabezado-overcity__mega {
+    width: min(980px, calc(100vw - 40px));
+    gap: 26px;
+    padding: 30px;
+  }
+
+  .encabezado-overcity__mega-item {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .encabezado-overcity__barra {
+    min-height: 76px;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .encabezado-overcity__marca {
+    width: 168px;
+    height: 54px;
+  }
+
+  .encabezado-overcity__buscar-boton {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .encabezado-overcity__busqueda {
+    top: 64px;
+    right: 14px;
   }
 }

@@ -12,7 +12,7 @@
 }
 
 .pagina-carrito .encabezado-pagina p {
-  color: #5a18e8;
+  color: #ff9933;
 }
 
 .carrito-layout {
@@ -44,3 +44,4 @@
     grid-template-columns: 1fr;
   }
 }
+

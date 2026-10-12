@@ -19,7 +19,7 @@
 }
 
 .pagina-busqueda .encabezado-pagina p {
-  color: #5a18e8;
+  color: #ff9933;
 }
 
 .busqueda-contenido {
@@ -35,7 +35,7 @@
 
 .catalogo-hero p {
   margin: 0 0 8px;
-  color: #5a18e8;
+  color: #ff9933;
   font-weight: 950;
   text-transform: uppercase;
 }
@@ -84,8 +84,8 @@
 .catalogo-chip--activo,
 .catalogo-chip:hover {
   color: white;
-  border-color: #5a18e8;
-  background: #5a18e8;
+  border-color: #ff9933;
+  background: #ff9933;
 }
 
 .catalogo-layout {
@@ -125,7 +125,7 @@
   place-items: center;
   color: white;
   border-radius: 8px;
-  background: linear-gradient(135deg, #5a18e8, #4f13d1);
+  background: linear-gradient(135deg, #ff9933, #404040);
 }
 
 .filtros-catalogo__encabezado strong,
@@ -185,7 +185,7 @@
 
 .q-menu .q-item:hover,
 .q-menu .q-item.q-manual-focusable--focused {
-  color: #5a18e8;
+  color: #ff9933;
   background: #f4f0ff;
 }
 
@@ -212,4 +212,54 @@
   .catalogo-toolbar__orden {
     width: 100%;
   }
+}
+
+
+/* OverCity: catalogo claro con acentos solidos */
+.pagina-catalogo {
+  background: #f2f3f5;
+  color: #1d1d1b;
+}
+
+.catalogo-hero p,
+.catalogo-hero span {
+  color: #6f737a;
+}
+
+.catalogo-hero p {
+  color: #ff9933;
+}
+
+.catalogo-hero h1,
+.filtros-catalogo__encabezado strong {
+  color: #1d1d1b;
+}
+
+.catalogo-chip,
+.filtros-catalogo,
+.catalogo-toolbar {
+  background: #ffffff;
+  color: #1d1d1b;
+  border-color: rgba(29, 29, 27, 0.12);
+}
+
+.catalogo-chip--activo,
+.catalogo-chip:hover {
+  color: #1d1d1b;
+  border-color: #ff9933;
+  background: #ff9933;
+}
+
+.filtros-catalogo__encabezado .q-icon {
+  color: #1d1d1b;
+  background: #ff9933;
+}
+
+.filtros-catalogo .q-field__control,
+.catalogo-toolbar .q-field__control {
+  background: #ffffff;
+}
+
+.catalogo-paginacion .q-btn {
+  color: #ff9933;
 }

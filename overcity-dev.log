@@ -1,0 +1,166 @@
+
+> pagina-overcity@0.0.1 dev
+> quasar dev --host 127.0.0.1 --port 9102
+
+
+ .d88888b.
+d88P" "Y88b
+888     888
+888     888 888  888  8888b.  .d8888b   8888b.  888d888
+888     888 888  888     "88b 88K          "88b 888P"
+888 Y8b 888 888  888 .d888888 "Y8888b. .d888888 888
+Y88b.Y8b88P Y88b 888 888  888      X88 888  888 888
+ "Y888888"   "Y88888 "Y888888  88888P' "Y888888 888
+       Y8b
+
+ App • Using quasar.config.js in "esm" format
+ App •  TIP  • 🚀  You are using the --port parameter. It is recommended to use a different devServer port for each Quasar mode to avoid browser cache issues
+ App • Using .env files: .env
+
+ » Reported at............ 20/8/2026 5:12:50 p.m.
+ » App dir................ C:\Users\USSER\Desktop\pagina overcity
+ » App URL................ http://26.139.254.234:9102/
+                           http://192.168.0.101:9102/
+                           http://localhost:9102/
+ » Dev mode............... spa
+ » Pkg quasar............. v2.19.3
+ » Pkg @quasar/app-vite... v2.6.2
+ » Browser target......... baseline-widely-available
+
+5:13:11 p.m. [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of setup function 
+  at <MainLayout onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <App>
+5:13:11 p.m. [vite] (client) [console.warn] [Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <App>
+5:13:11 p.m. [vite] (client) [console.warn] [Vue Router warn]: uncaught error during route navigation:
+5:13:11 p.m. [vite] (client) [console.error] Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+    at useStore (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4804:27)
+    at setup (http://127.0.0.1:9102/src/layouts/MainLayout.vue:15:23)
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:1888:17)
+    at setupStatefulComponent (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:6734:23)
+    at setupComponent (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:6710:35)
+    at mountComponent (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:5502:3)
+    at processComponent (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:5492:8)
+    at patch (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:5287:28)
+    at ReactiveEffect.componentUpdateFn [as fn] (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:5607:5)
+    at ReactiveEffect.run (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=0d03e204:426:16)
+5:13:12 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerBannersActivos (http://127.0.0.1:9102/src/services/api/bannersServicio.js:11:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:28:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:12 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerConfiguracionSitio (http://127.0.0.1:9102/src/services/api/configuracionServicio.js:10:29)
+    at Proxy.cargarConfiguracion (http://127.0.0.1:9102/src/stores/configuracionStore.js:18:36)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:73
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:12 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerCategorias (http://127.0.0.1:9102/src/services/api/categoriasServicio.js:9:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:27:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:12 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerProductos (http://127.0.0.1:9102/src/services/api/productosServicio.js:9:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:26:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:13 p.m. [vite] (client) [console.warn] Configuracion publica no disponible, usando configuracion local. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:47:12)
+    at async obtenerConfiguracionSitio (http://127.0.0.1:9102/src/services/api/configuracionServicio.js:10:12)
+    at async Proxy.cargarConfiguracion (http://127.0.0.1:9102/src/stores/configuracionStore.js:18:30)
+    at async Promise.all (index 1)
+    at async http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:3
+5:13:13 p.m. [vite] (client) [console.error] TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:47:12)
+    at async Promise.all (index 2)
+    at async Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:25:50)
+    at async Promise.all (index 0)
+    at async http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:3
+5:13:21 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerProductos (http://127.0.0.1:9102/src/services/api/productosServicio.js:9:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:26:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:21 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerCategorias (http://127.0.0.1:9102/src/services/api/categoriasServicio.js:9:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:27:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:21 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerBannersActivos (http://127.0.0.1:9102/src/services/api/bannersServicio.js:11:21)
+    at Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:28:11)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:36
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:21 p.m. [vite] (client) [console.warn] API local no disponible, usando API de respaldo. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:40:18)
+    at Object.get (http://127.0.0.1:9102/src/services/api/clienteApi.js:52:18)
+    at obtenerConfiguracionSitio (http://127.0.0.1:9102/src/services/api/configuracionServicio.js:10:29)
+    at Proxy.cargarConfiguracion (http://127.0.0.1:9102/src/stores/configuracionStore.js:18:36)
+    at Proxy.wrappedAction (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4630:14)
+    at store.<computed> (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/pinia.js?v=fd6b9ceb:4317:40)
+    at http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:73
+    at http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:3792:87
+    at callWithErrorHandling (http://127.0.0.1:9102/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.runtime.esm-bundler-CJPQuahF.js?v=fd6b9ceb:1888:17)
+5:13:22 p.m. [vite] (client) [console.warn] Configuracion publica no disponible, usando configuracion local. TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:47:12)
+    at async obtenerConfiguracionSitio (http://127.0.0.1:9102/src/services/api/configuracionServicio.js:10:12)
+    at async Proxy.cargarConfiguracion (http://127.0.0.1:9102/src/stores/configuracionStore.js:18:30)
+    at async Promise.all (index 1)
+    at async http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:3
+5:13:22 p.m. [vite] (client) [console.error] TypeError: Failed to fetch
+    at solicitarConBaseUrl (http://127.0.0.1:9102/src/services/api/clienteApi.js:18:29)
+    at solicitarApi (http://127.0.0.1:9102/src/services/api/clienteApi.js:47:12)
+    at async Promise.all (index 1)
+    at async Proxy.cargarCatalogo (http://127.0.0.1:9102/src/stores/catalogoStore.js:25:50)
+    at async Promise.all (index 0)
+    at async http://127.0.0.1:9102/src/layouts/MainLayout.vue:21:3

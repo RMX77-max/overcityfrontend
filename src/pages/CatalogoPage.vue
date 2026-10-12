@@ -103,7 +103,7 @@ import { useCatalogo } from 'src/composables/useCatalogo'
 import { usePaginacion } from 'src/composables/usePaginacion'
 import 'src/css/pages/catalogo.css'
 
-useMeta({ title: 'Catalogo | Mi PC Computadoras' })
+useMeta({ title: 'Catalogo | OverCity' })
 
 const catalogoStore = useCatalogoStore()
 const {
@@ -143,3 +143,4 @@ const { paginaActual, totalPaginas, elementosPaginados, cambiarPagina, reiniciar
 
 watch([textoBusqueda, categoriaSeleccionada, marcaSeleccionada, precioMaximo, ordenSeleccionado], reiniciarPagina)
 </script>
+

@@ -9,7 +9,7 @@
 }
 
 .pagina-inicio .seccion-contenido__encabezado p {
-  color: #5a18e8;
+  color: #ff9933;
 }
 
 .pagina-inicio .seccion-contenido__encabezado h2 {
@@ -17,7 +17,7 @@
 }
 
 .pagina-inicio .seccion-contenido__encabezado .q-btn {
-  color: #5a18e8 !important;
+  color: #ff9933 !important;
 }
 
 .pagina-inicio .grilla-categorias {
@@ -38,7 +38,7 @@
 
 .seccion-banner-productos__encabezado p {
   margin: 0 0 4px;
-  color: #5a18e8;
+  color: #ff9933;
   font-weight: 950;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -59,7 +59,7 @@
   display: block;
   margin: 10px auto 0;
   border-radius: 999px;
-  background: #2dd4bf;
+  background: #ff9933;
 }
 
 .seccion-banner-productos__contenido {
@@ -85,7 +85,7 @@
   border-radius: 8px;
   background:
     radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.22), transparent 12rem),
-    linear-gradient(135deg, #111827, #5a18e8);
+    linear-gradient(135deg, #111827, #ff9933);
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
 }
 
@@ -97,7 +97,7 @@
 }
 
 .seccion-banner-productos__banner .q-icon {
-  color: #ffcc00;
+  color: #ff9933;
 }
 
 .seccion-banner-productos__banner--con-imagen {
@@ -115,7 +115,7 @@
 }
 
 .seccion-banner-productos__banner span {
-  color: #2dd4bf;
+  color: #ff9933;
   font-size: 12px;
   font-weight: 950;
   letter-spacing: 0.1em;
@@ -167,12 +167,12 @@
   border-radius: 8px;
   background:
     radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.22), transparent 18rem),
-    linear-gradient(135deg, #e0e7ff, #6d28d9 52%, #4f13d1);
+    linear-gradient(135deg, #e0e7ff, #d87515 52%, #404040);
   box-shadow: 0 18px 38px rgba(79, 19, 209, 0.16);
 }
 
 .banner-horizontal-home span {
-  color: #2dd4bf;
+  color: #ff9933;
   font-size: 12px;
   font-weight: 950;
   letter-spacing: 0.1em;
@@ -191,7 +191,7 @@
 }
 
 .banner-horizontal-home .q-icon {
-  color: #ffcc00;
+  color: #ff9933;
 }
 
 .banner-horizontal-home--con-imagen {
@@ -246,5 +246,103 @@
   .banner-horizontal-home {
     flex-direction: column;
     align-items: start;
+  }
+}
+
+
+/* OverCity: home premium claro y banners solidos */
+.pagina-inicio {
+  background: #f2f3f5;
+  color: #1d1d1b;
+}
+
+.pagina-inicio .seccion-contenido__encabezado p,
+.seccion-banner-productos__encabezado p,
+.banner-horizontal-home span,
+.seccion-banner-productos__banner span {
+  color: #ff9933;
+}
+
+.pagina-inicio .seccion-contenido__encabezado h2,
+.seccion-banner-productos__encabezado h2 {
+  color: #1d1d1b;
+}
+
+.pagina-inicio .seccion-contenido__encabezado .q-btn {
+  color: #1d1d1b !important;
+  background: #ff9933;
+}
+
+.seccion-banner-productos__encabezado h2::after {
+  background: #ff9933;
+}
+
+.seccion-banner-productos__banner,
+.seccion-banner-productos--ancha .seccion-banner-productos__banner,
+.banner-horizontal-home {
+  background: #404040;
+  border: 1px solid rgba(255, 153, 51, 0.36);
+  box-shadow: 0 18px 42px rgba(29, 29, 27, 0.16);
+}
+
+.seccion-banner-productos__banner--con-imagen,
+.banner-horizontal-home--con-imagen {
+  background: #1d1d1b;
+}
+
+.banner-horizontal-home .q-icon,
+.seccion-banner-productos__banner .q-icon {
+  color: #ff9933;
+}
+/* OverCity: estructura premium diferenciada */
+.pagina-inicio--overcity .seccion-banner-productos__contenido {
+  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.35fr);
+}
+
+.over-editorial-home {
+  padding-top: 20px !important;
+  padding-bottom: 36px !important;
+}
+
+.over-editorial-home__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.over-editorial-home__item {
+  min-height: 170px;
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  padding: 24px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 153, 51, 0.34);
+  border-radius: 8px;
+  background: #2b2b2b;
+  box-shadow: 0 16px 36px rgba(29, 29, 27, 0.16);
+}
+
+.over-editorial-home__item .q-icon {
+  color: #ff9933;
+}
+
+.over-editorial-home__item strong {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 950;
+  line-height: 1.08;
+}
+
+.over-editorial-home__item span {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .over-editorial-home__grid,
+  .pagina-inicio--overcity .seccion-banner-productos__contenido {
+    grid-template-columns: 1fr;
   }
 }

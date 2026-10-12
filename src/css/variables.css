@@ -1,13 +1,15 @@
-:root {
-  --color-fondo: #08111f;
-  --color-superficie: #101b2d;
-  --color-superficie-2: #162338;
-  --color-texto: #eef5ff;
-  --color-texto-suave: #9fb0c7;
-  --color-primario: #2dd4bf;
-  --color-secundario: #f59e0b;
-  --color-borde: rgba(148, 163, 184, 0.18);
-  --sombra-suave: 0 18px 42px rgba(0, 0, 0, 0.24);
+﻿:root {
+  --color-fondo: #f2f3f5;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #ededed;
+  --color-texto: #1d1d1b;
+  --color-texto-suave: #6f737a;
+  --color-primario: #ff9933;
+  --color-primario-oscuro: #c9691d;
+  --color-secundario: #4f6d7a;
+  --color-acento: #ffffff;
+  --color-borde: rgba(29, 29, 27, 0.12);
+  --sombra-suave: 0 18px 42px rgba(29, 29, 27, 0.12);
   --radio-sm: 8px;
   --radio-md: 12px;
 }

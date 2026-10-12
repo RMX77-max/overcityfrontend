@@ -65,7 +65,7 @@
 }
 
 .tarjeta-producto__badge--nuevo {
-  background: linear-gradient(135deg, #5a18e8, #2dd4bf);
+  background: linear-gradient(135deg, #ff9933, #ff9933);
 }
 
 .tarjeta-producto__overlay {
@@ -114,8 +114,8 @@
   align-items: center;
   min-height: 26px;
   padding: 0 9px;
-  color: #5a18e8;
-  background: rgba(90, 24, 232, 0.08);
+  color: #ff9933;
+  background: rgba(255, 153, 51, 0.1);
   border-radius: 999px;
   font-weight: 900;
 }
@@ -171,7 +171,7 @@
 }
 
 .tarjeta-producto__compra strong {
-  color: #5a18e8;
+  color: #ff9933;
   font-size: 24px;
   line-height: 1;
   font-weight: 950;
@@ -188,9 +188,9 @@
   border-radius: 50%;
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34), transparent 24%),
-    linear-gradient(135deg, #7c3aed, #4f13d1);
+    linear-gradient(135deg, #ffb866, #404040);
   box-shadow:
-    0 14px 28px rgba(90, 24, 232, 0.3),
+    0 14px 28px rgba(255, 153, 51, 0.3),
     inset 0 0 0 1px rgba(255, 255, 255, 0.18);
   cursor: pointer;
   transition:
@@ -201,7 +201,7 @@
 .tarjeta-producto__boton-carrito:hover {
   transform: translateY(-3px) scale(1.04);
   box-shadow:
-    0 18px 34px rgba(90, 24, 232, 0.42),
+    0 18px 34px rgba(255, 153, 51, 0.42),
     inset 0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 
@@ -252,9 +252,9 @@
 
 .tarjeta-producto__accion--detalle {
   color: white;
-  border: 1px solid #5a18e8;
-  background: linear-gradient(135deg, #6d28d9, #4f13d1);
-  box-shadow: 0 12px 22px rgba(90, 24, 232, 0.18);
+  border: 1px solid #ff9933;
+  background: linear-gradient(135deg, #d87515, #404040);
+  box-shadow: 0 12px 22px rgba(255, 153, 51, 0.18);
 }
 
 .tarjeta-producto__accion--cotizar {
@@ -268,7 +268,7 @@
 }
 
 .tarjeta-producto__accion--detalle:hover {
-  box-shadow: 0 16px 30px rgba(90, 24, 232, 0.26);
+  box-shadow: 0 16px 30px rgba(255, 153, 51, 0.26);
 }
 
 .tarjeta-producto__accion--cotizar:hover {
@@ -351,7 +351,7 @@
 .tarjeta-categoria:hover .tarjeta-categoria__contenido,
 .tarjeta-categoria:focus-visible .tarjeta-categoria__contenido {
   color: white;
-  background: linear-gradient(135deg, #5a18e8, #4f13d1);
+  background: linear-gradient(135deg, #ff9933, #404040);
 }
 
 .tarjeta-categoria h3 {
@@ -370,4 +370,81 @@
 .tarjeta-categoria:hover p,
 .tarjeta-categoria:focus-visible p {
   color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* OverCity: cards y botones solidos */
+.tarjeta-producto {
+  background: #ffffff;
+  color: #1d1d1b;
+  border: 1px solid rgba(29, 29, 27, 0.1);
+  box-shadow: 0 14px 32px rgba(29, 29, 27, 0.1);
+}
+
+.tarjeta-producto:hover {
+  box-shadow: 0 24px 48px rgba(29, 29, 27, 0.16);
+}
+
+.tarjeta-producto__badge--oferta,
+.tarjeta-producto__badge--nuevo {
+  color: #1d1d1b;
+  background: #ff9933;
+}
+
+.tarjeta-producto__marca {
+  color: #1d1d1b;
+  background: #fff0e2;
+}
+
+.tarjeta-producto h3 {
+  color: #1d1d1b;
+}
+
+.tarjeta-producto__compra strong {
+  color: #ff7f11;
+  text-shadow: none;
+}
+
+.tarjeta-producto__boton-carrito {
+  color: #1d1d1b;
+  background: #ff9933;
+  box-shadow: none;
+}
+
+.tarjeta-producto__boton-carrito:hover {
+  color: #ffffff;
+  background: #404040;
+  box-shadow: none;
+}
+
+.tarjeta-producto__accion--detalle {
+  color: #1d1d1b;
+  border-color: #ff9933;
+  background: #ff9933;
+  box-shadow: none;
+}
+
+.tarjeta-producto__accion--detalle:hover {
+  color: #ffffff;
+  background: #404040;
+  border-color: #404040;
+  box-shadow: none;
+}
+
+.tarjeta-producto__accion--cotizar {
+  color: #404040;
+  border-color: rgba(64, 64, 64, 0.24);
+  background: #ffffff;
+}
+
+.tarjeta-producto__accion--cotizar:hover {
+  color: #1d1d1b;
+  background: #ff9933;
+  box-shadow: none;
+}
+
+.tarjeta-categoria:hover .tarjeta-categoria__contenido,
+.tarjeta-categoria:focus-visible .tarjeta-categoria__contenido {
+  color: #1d1d1b;
+  background: #ff9933;
 }
