@@ -9,32 +9,39 @@
     <q-drawer v-model="leftDrawerOpen" side="left" bordered class="drawer-catalogo">
       <q-list>
         <q-item-label header> Menu</q-item-label>
-        <q-item clickable v-ripple to="/" @click="leftDrawerOpen = false">
+        <q-item clickable v-ripple to="/" @click="cerrarDrawer">
           <q-item-section avatar><q-icon name="home" /></q-item-section>
           <q-item-section>Inicio</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/catalogo" @click="leftDrawerOpen = false">
+        <q-item clickable v-ripple to="/catalogo" @click="cerrarDrawer">
           <q-item-section avatar><q-icon name="storefront" /></q-item-section>
           <q-item-section>Catalogo</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/carrito" @click="leftDrawerOpen = false">
+        <q-item clickable v-ripple to="/carrito" @click="cerrarDrawer">
           <q-item-section avatar><q-icon name="shopping_cart" /></q-item-section>
           <q-item-section>Carrito</q-item-section>
         </q-item>
 
         <q-separator spaced />
-        <q-item-label header>Categorias</q-item-label>
-        <q-item
-          v-for="categoria in catalogoStore.categorias"
-          :key="categoria.id"
-          clickable
-          v-ripple
-          :to="`/categoria/${categoria.slug}`"
-          @click="leftDrawerOpen = false"
+        <q-expansion-item
+          v-model="categoriasAbiertas"
+          icon="category"
+          label="Categorías"
+          header-class="drawer-categorias__cabecera"
         >
-          <q-item-section avatar><q-icon :name="categoria.icono" /></q-item-section>
-          <q-item-section>{{ categoria.nombre }}</q-item-section>
-        </q-item>
+          <q-item
+            v-for="categoria in catalogoStore.categorias"
+            :key="categoria.id"
+            clickable
+            v-ripple
+            :to="`/categoria/${categoria.slug}`"
+            class="drawer-categorias__item"
+            @click="cerrarDrawer"
+          >
+            <q-item-section avatar><q-icon :name="categoria.icono" /></q-item-section>
+            <q-item-section>{{ categoria.nombre }}</q-item-section>
+          </q-item>
+        </q-expansion-item>
       </q-list>
     </q-drawer>
 
@@ -58,6 +65,7 @@ import { useConfiguracionStore } from 'src/stores/configuracionStore'
 import { useCarritoStore } from 'src/stores/carritoStore'
 
 const leftDrawerOpen = ref(false)
+const categoriasAbiertas = ref(false)
 const catalogoStore = useCatalogoStore()
 const configuracionStore = useConfiguracionStore()
 const carritoStore = useCarritoStore()
@@ -69,5 +77,11 @@ onMounted(async () => {
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value
+  if (!leftDrawerOpen.value) categoriasAbiertas.value = false
+}
+
+function cerrarDrawer() {
+  leftDrawerOpen.value = false
+  categoriasAbiertas.value = false
 }
 </script>

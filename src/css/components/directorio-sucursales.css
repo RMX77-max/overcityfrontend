@@ -1,0 +1,17 @@
+.directorio-sucursales{width:min(1400px,calc(100% - 48px));margin:30px auto 52px}.directorio-sucursales>header{margin-bottom:20px}.directorio-sucursales>header>span,.directorio-sucursales__contenido>div:first-child>span{color:var(--color-primario);font-size:11px;font-weight:800;text-transform:uppercase}.directorio-sucursales>header h2{margin:5px 0;font-size:clamp(24px,3vw,38px)}.directorio-sucursales__grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}.directorio-sucursales__grilla>article{overflow:hidden;border:1px solid var(--color-borde);border-radius:16px;background:var(--color-superficie);box-shadow:0 14px 34px rgba(15,23,42,.08)}.directorio-sucursales iframe{display:block;width:100%;height:180px;border:0}.directorio-sucursales__contenido{display:grid;gap:15px;padding:18px}.directorio-sucursales h3{margin:4px 0 7px;font-size:20px}.directorio-sucursales__contenido p{min-height:42px;margin:0;color:var(--color-texto-secundario)}.directorio-sucursales__contactos{display:grid;gap:8px}.directorio-sucursales__contactos a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--color-borde);border-radius:10px;color:inherit;text-decoration:none;background:var(--color-superficie-elevada)}.directorio-sucursales__contactos .q-icon{color:var(--color-primario);font-size:21px}.directorio-sucursales__contactos span{display:grid}.directorio-sucursales__contactos small{color:var(--color-texto-secundario)}@media(max-width:700px){.directorio-sucursales{width:calc(100% - 24px)}.directorio-sucursales__grilla{grid-template-columns:1fr}.directorio-sucursales__contenido p{min-height:0}}
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:hover,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:hover,
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:focus-visible,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:focus-visible{border-color:var(--color-primario)!important;background:var(--color-primario)!important;color:#fff!important}
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:hover .q-icon,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:hover .q-icon,
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:hover .q-btn__content,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:hover .q-btn__content,
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:focus-visible .q-icon,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:focus-visible .q-icon,
+.pagina-inicio .directorio-sucursales__contenido>.q-btn:focus-visible .q-btn__content,
+.pagina-informativa .directorio-sucursales__contenido>.q-btn:focus-visible .q-btn__content{color:#fff!important}
+.pagina-inicio .directorio-sucursales__contactos a:hover,
+.pagina-informativa .directorio-sucursales__contactos a:hover,
+.pagina-inicio .directorio-sucursales__contactos a:focus-visible,
+.pagina-informativa .directorio-sucursales__contactos a:focus-visible{border-color:var(--color-primario)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--color-primario) 22%,transparent);outline:none;transform:translateY(-1px)}

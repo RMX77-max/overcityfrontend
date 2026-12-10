@@ -19,10 +19,10 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
     actualizarDesdeCotizacion(cotizacion) {
       this.productosCotizacion = this.productosCotizacion.map((actual) => {
         const confirmado = cotizacion.productos.find(
-          (item) => Number(item.id) === Number(actual.id),
+          (item) => Number(item.id) === Number(actual.id) && (item.tipo || 'producto') === (actual.tipo || 'producto'),
         )
         return confirmado
-          ? { ...confirmado, precio: Number(confirmado.precio), cantidad: actual.cantidad }
+          ? { ...actual, ...confirmado, precio: Number(confirmado.precio), cantidad: actual.cantidad, maximoPermitido: Number(confirmado.stock_disponible ?? actual.maximoPermitido ?? 0) }
           : actual
       })
       this.guardarCarritoLocal()
@@ -32,7 +32,7 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
     },
     agregarProducto(producto) {
       const productoExistente = this.productosCotizacion.find(
-        (registro) => registro.id === producto.id,
+        (registro) => registro.id === producto.id && (registro.tipo || 'producto') === 'producto',
       )
 
       if (productoExistente) {
@@ -40,6 +40,7 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
         productoExistente.precio = Number(producto.precio)
       } else {
         this.productosCotizacion.push({
+          tipo: 'producto',
           id: producto.id,
           nombre: producto.nombre,
           slug: producto.slug,
@@ -57,9 +58,20 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
 
       this.guardarCarritoLocal()
     },
-    quitarProducto(productoId) {
+    agregarCombo(combo, cantidad = 1) {
+      const existente = this.productosCotizacion.find((item) => item.tipo === 'combo' && item.id === combo.id)
+      const maximoPermitido = Math.max(0, Math.trunc(Number(combo.stock_disponible || 0)))
+      const cantidadActual = existente?.cantidad || 0
+      const cantidadAgregada = Math.min(Math.max(0, Math.trunc(Number(cantidad) || 0)), Math.max(0, maximoPermitido - cantidadActual))
+      if (cantidadAgregada < 1) return 0
+      if (existente) existente.cantidad += cantidadAgregada
+      else this.productosCotizacion.push({ tipo: 'combo', id: combo.id, nombre: combo.nombre, precio: Number(combo.precio_bs || 0), moneda: 'Bs', imagen: combo.imagen_url || '', componentes: combo.componentes || [], cantidad: cantidadAgregada, maximoPermitido })
+      this.guardarCarritoLocal()
+      return cantidadAgregada
+    },
+    quitarProducto(productoId, tipo = 'producto') {
       this.productosCotizacion = this.productosCotizacion.filter(
-        (producto) => producto.id !== productoId,
+        (producto) => !(producto.id === productoId && (producto.tipo || 'producto') === tipo),
       )
       this.guardarCarritoLocal()
     },
@@ -83,11 +95,12 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
 
       this.guardarCarritoLocal()
     },
-    actualizarCantidad(productoId, cantidad) {
-      const producto = this.productosCotizacion.find((registro) => registro.id === productoId)
+    actualizarCantidad(productoId, cantidad, tipo = 'producto') {
+      const producto = this.productosCotizacion.find((registro) => registro.id === productoId && (registro.tipo || 'producto') === tipo)
       const numero = Number(cantidad)
+      const maximo = tipo === 'combo' ? Math.max(1, Number(producto?.maximoPermitido || producto?.cantidad || 1)) : 999
       const cantidadValidada = Number.isFinite(numero)
-        ? Math.min(999, Math.max(1, Math.trunc(numero)))
+        ? Math.min(maximo, Math.max(1, Math.trunc(numero)))
         : 1
 
       if (!producto) return
@@ -111,13 +124,15 @@ export const useCarritoStore = defineStore('carritoCotizacion', {
         this.productosCotizacion = (Array.isArray(guardados) ? guardados : [])
           .filter((producto) => {
             const id = Number(producto?.id)
-            if (!Number.isSafeInteger(id) || id < 1 || ids.has(id)) return false
-            ids.add(id)
+            const clave = `${producto?.tipo || 'producto'}-${id}`
+            if (!Number.isSafeInteger(id) || id < 1 || ids.has(clave)) return false
+            ids.add(clave)
             return true
           })
           .slice(0, 100)
           .map((producto) => ({
             ...producto,
+            tipo: producto.tipo === 'combo' ? 'combo' : 'producto',
             id: Number(producto.id),
             cantidad: Number.isFinite(Number(producto.cantidad))
               ? Math.min(999, Math.max(1, Math.trunc(Number(producto.cantidad))))

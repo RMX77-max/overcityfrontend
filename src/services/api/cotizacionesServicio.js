@@ -1,7 +1,7 @@
 import { agregarSitioCatalogo, clienteApi, sitioCatalogo } from './clienteApi.js'
 
 function lineasSolicitud(productos) {
-  return productos.map(({ id, cantidad }) => ({ id, cantidad }))
+  return productos.map(({ id, cantidad, tipo }) => ({ id, cantidad, tipo: tipo || 'producto' }))
 }
 
 function verificarRespuesta(cotizacion, productos) {
@@ -16,7 +16,7 @@ function verificarRespuesta(cotizacion, productos) {
     throw new Error('La API no confirmó los precios de esta cotización.')
 
   for (const producto of productos) {
-    const confirmado = cotizacion.productos.find((item) => Number(item.id) === Number(producto.id))
+    const confirmado = cotizacion.productos.find((item) => Number(item.id) === Number(producto.id) && (item.tipo || 'producto') === (producto.tipo || 'producto'))
     if (
       !confirmado ||
       Number(confirmado.cantidad) !== Number(producto.cantidad) ||

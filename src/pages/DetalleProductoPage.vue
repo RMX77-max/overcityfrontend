@@ -72,7 +72,7 @@
             </div>
           </div>
 
-          <section class="detalle-producto__bloque">
+          <section v-if="productoActual.especificaciones?.length" class="detalle-producto__bloque">
             <h2>Especificaciones</h2>
             <dl>
               <div
@@ -85,7 +85,7 @@
             </dl>
           </section>
 
-          <section class="detalle-producto__bloque">
+          <section v-if="configuracionStore.configuracion?.delivery?.length" class="detalle-producto__bloque">
             <h2>Delivery</h2>
             <article
               v-for="opcionDelivery in configuracionStore.configuracion?.delivery"
@@ -139,6 +139,7 @@ import { useConfiguracionStore } from 'src/stores/configuracionStore'
 import { useFormatoMoneda } from 'src/composables/useFormatoMoneda'
 import { useWhatsapp } from 'src/composables/useWhatsapp'
 import 'src/css/pages/detalle-producto.css'
+import 'src/css/comercial.css'
 
 const route = useRoute()
 const $q = useQuasar()

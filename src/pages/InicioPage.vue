@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <q-page class="pagina-inicio pagina-inicio--overcity">
     <q-inner-loading :showing="catalogoStore.cargando" color="primary" />
 
@@ -6,7 +6,7 @@
 
     <SeccionBannerProductos
       etiqueta="Promo semanal"
-      titulo="Campanas destacadas"
+      titulo="Campañas destacadas"
       :productos="productosOfertas"
       etiqueta-banner="Promocion editable"
       titulo-banner="Ofertas con presencia premium"
@@ -14,6 +14,7 @@
       icono-banner="local_offer"
       variante="compacta"
       :banner="bannerOfertas"
+      :combos="combos"
     />
 
     <section v-revelar="{ efecto: 'subir' }" class="seccion-contenido over-editorial-home">
@@ -50,21 +51,23 @@
       :categorias="categoriasInicio"
     />
 
-    <SeccionUbicacion :configuracion="configuracionStore.configuracion" />
+    <DirectorioSucursales :sucursales="sucursalesContacto" compacto />
   </q-page>
 </template>
 
 <script setup>
 import { useMeta } from 'quasar'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import BannerPromocional from 'components/inicio/BannerPromocional.vue'
 import SeccionBannerProductos from 'components/inicio/SeccionBannerProductos.vue'
 import SeccionCategorias from 'components/inicio/SeccionCategorias.vue'
 import SeccionProductosPopulares from 'components/inicio/SeccionProductosPopulares.vue'
-import SeccionUbicacion from 'components/inicio/SeccionUbicacion.vue'
+import DirectorioSucursales from 'components/contacto/DirectorioSucursales.vue'
+import { obtenerCombosPublicos } from 'src/services/api/combosServicio'
 import { useCatalogoStore } from 'src/stores/catalogoStore'
-import { useConfiguracionStore } from 'src/stores/configuracionStore'
+import { sucursalesContacto } from 'src/data/sucursalesContacto'
 import 'src/css/pages/inicio.css'
+import 'src/css/comercial.css'
 
 useMeta({
   title: 'OverCity | Catalogo tecnologico',
@@ -77,7 +80,7 @@ useMeta({
 })
 
 const catalogoStore = useCatalogoStore()
-const configuracionStore = useConfiguracionStore()
+const combos = ref([])
 
 const bloquesEditoriales = [
   {
@@ -87,7 +90,7 @@ const bloquesEditoriales = [
   },
   {
     titulo: 'Promos curadas',
-    descripcion: 'Campanas por temporada, marcas fuertes y ofertas visibles desde el primer scroll.',
+    descripcion: 'Campañas por temporada, marcas fuertes y ofertas visibles desde el primer scroll.',
     icono: 'local_offer',
   },
   {
@@ -122,5 +125,13 @@ const productosMasVendidos = computed(() => {
   if (destacados.length) return destacados
 
   return productosDisponibles.value.slice(3, 11)
+})
+
+onMounted(async () => {
+  try {
+    combos.value = await obtenerCombosPublicos()
+  } catch {
+    combos.value = []
+  }
 })
 </script>

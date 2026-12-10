@@ -62,6 +62,19 @@
 
       <div class="encabezado-overcity__acciones">
         <q-btn
+          class="encabezado-overcity__carrito"
+          flat
+          round
+          icon="shopping_cart"
+          to="/carrito"
+          aria-label="Mi carrito de cotización"
+        >
+          <q-badge v-if="cantidadTotalProductos" color="primary" floating>
+            {{ cantidadTotalProductos }}
+          </q-badge>
+          <q-tooltip>Mi carrito</q-tooltip>
+        </q-btn>
+        <q-btn
           class="encabezado-overcity__buscar-boton"
           flat
           round
@@ -84,9 +97,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import logoOvercity from 'src/assets/imagenes/marca/logo-overcity.png'
+import { useCarritoStore } from 'src/stores/carritoStore'
 import iconProcesadores from 'assets/imagenes/ICONOS OVER/6017765-computer-components/png/005-processor.png'
 import iconRam from 'assets/imagenes/ICONOS OVER/6017765-computer-components/png/006-ram.png'
 import iconGpu from 'assets/imagenes/ICONOS OVER/6017765-computer-components/png/007-vga.png'
@@ -115,8 +129,10 @@ defineProps({
 defineEmits(['abrir-menu'])
 
 const router = useRouter()
+const carritoStore = useCarritoStore()
 const busqueda = ref('')
 const mostrarBuscador = ref(false)
+const cantidadTotalProductos = computed(() => carritoStore.cantidadTotalProductos)
 
 const seccionesTienda = [
   {

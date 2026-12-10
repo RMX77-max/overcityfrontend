@@ -1,0 +1,9 @@
+<template><section class="selector-vendedor"><header><q-icon name="support_agent"/><div><strong>¿Con quién deseas cotizar?</strong><span>Al pulsar el botón se abrirá directamente el WhatsApp del vendedor elegido.</span></div></header><div v-for="grupo in grupos" :key="grupo.ciudad" class="selector-vendedor__grupo"><div class="selector-vendedor__ciudad"><q-icon name="location_on"/><strong>{{grupo.ciudad}}</strong><span>{{grupo.contactos.length}} opciones</span></div><div class="selector-vendedor__opciones"><article v-for="contacto in grupo.contactos" :key="contacto.numero" class="selector-vendedor__opcion" :class="{'selector-vendedor__opcion--activa':modelValue===contacto.numero}" @click="$emit('update:modelValue',contacto.numero)"><span class="selector-vendedor__marca"><q-icon :name="modelValue===contacto.numero?'check':'chat'"/></span><span class="selector-vendedor__datos"><strong>{{contacto.nombre}}</strong><small>{{contacto.sucursal}}</small><b>{{contacto.numero.replace(/^591/,'')}}</b></span><button type="button" class="selector-vendedor__accion" :disabled="deshabilitado" @click.stop="cotizar(contacto)">Cotizar con {{contacto.nombre}}</button></article></div></div></section></template>
+<script setup>
+import {computed} from 'vue'
+import 'src/css/components/selector-vendedor.css'
+const props=defineProps({modelValue:{type:String,default:''},contactos:{type:Array,default:()=>[]},deshabilitado:{type:Boolean,default:false}})
+const emit=defineEmits(['update:modelValue','cotizar'])
+const grupos=computed(()=>{const mapa=new Map();props.contactos.forEach(c=>{const ciudad=c.ciudad||'Atención disponible';if(!mapa.has(ciudad))mapa.set(ciudad,[]);mapa.get(ciudad).push(c)});return Array.from(mapa,([ciudad,contactos])=>({ciudad,contactos}))})
+function cotizar(contacto){emit('update:modelValue',contacto.numero);emit('cotizar',contacto.numero)}
+</script>

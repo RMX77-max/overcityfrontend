@@ -2,7 +2,7 @@
   <q-page class="pagina-carrito">
     <header v-revelar="{ efecto: 'subir' }" class="encabezado-pagina">
       <p>Cotizacion</p>
-      <h1>Carrito de cotizacion</h1>
+      <h1>Mi cotización</h1>
       <span>Revisa cantidades y envia tu consulta por WhatsApp.</span>
     </header>
 
@@ -14,20 +14,39 @@
 
     <section v-else v-revelar="{ efecto: 'subir', retraso: 80 }" class="carrito-layout">
       <div class="carrito-layout__items" :inert="enviandoCotizacion">
-        <ItemCarrito
-          v-for="producto in carritoStore.productosCotizacion"
-          :key="producto.id"
-          :producto="producto"
-          @actualizar-cantidad="carritoStore.actualizarCantidad"
-          @quitar-producto="carritoStore.quitarProducto"
+        <div class="carrito-layout__lista">
+          <div class="carrito-layout__titulo">
+            <q-btn flat no-caps icon="arrow_back" label="Seguir explorando" to="/catalogo" />
+            <q-btn flat no-caps color="negative" icon="delete_sweep" label="Vaciar carrito" @click="carritoStore.limpiarCarrito" />
+          </div>
+          <ItemCarrito
+            v-for="producto in carritoStore.productosCotizacion"
+            :key="`${producto.tipo || 'producto'}-${producto.id}`"
+            :producto="producto"
+            @actualizar-cantidad="carritoStore.actualizarCantidad"
+            @quitar-producto="carritoStore.quitarProducto"
+          />
+        </div>
+
+        <FormularioCotizacion
+          :deshabilitado="enviandoCotizacion || actualizandoPrecios || !!errorPrecios"
+          @enviar-cotizacion="enviarCotizacion"
+        />
+        <ResumenCarrito
+          :cantidad-total-productos="carritoStore.cantidadTotalProductos"
+          :total-cotizacion="carritoStore.totalCotizacion"
+          :moneda="configuracionStore.configuracion?.moneda || 'Bs'"
+        />
+        <SelectorContactoCotizacion
+          v-model="contactoSeleccionado"
+          :contactos="contactosCotizacion"
+          :deshabilitado="enviandoCotizacion || actualizandoPrecios || !!errorPrecios"
+          @cotizar="cotizarCon"
         />
       </div>
 
       <div class="carrito-layout__lateral">
         <q-linear-progress v-if="actualizandoPrecios" indeterminate />
-        <p class="text-caption">
-          Los precios se confirman al preparar la cotización. No se reserva inventario.
-        </p>
         <q-banner v-if="errorPrecios" class="bg-red-1 text-red-10" role="alert">
           {{ errorPrecios }}
           <template #action>
@@ -43,34 +62,25 @@
           Cotización preparada.
           <a :href="urlWhatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
         </q-banner>
-        <ResumenCarrito
-          :cantidad-total-productos="carritoStore.cantidadTotalProductos"
-          :total-cotizacion="carritoStore.totalCotizacion"
-          :moneda="configuracionStore.configuracion?.moneda || 'Bs'"
-          :inert="enviandoCotizacion"
-          @limpiar-carrito="carritoStore.limpiarCarrito"
-        />
-
-        <FormularioCotizacion
-          :deshabilitado="enviandoCotizacion || actualizandoPrecios || !!errorPrecios"
-          @enviar-cotizacion="enviarCotizacion"
-        />
       </div>
     </section>
   </q-page>
 </template>
 
 <script setup>
-import { computed, ref, watch, onBeforeUnmount } from 'vue'
+import { computed, nextTick, ref, watch, onBeforeUnmount } from 'vue'
 import { useQuasar, useMeta } from 'quasar'
 import ItemCarrito from 'components/carrito/ItemCarrito.vue'
 import ResumenCarrito from 'components/carrito/ResumenCarrito.vue'
 import FormularioCotizacion from 'components/carrito/FormularioCotizacion.vue'
+import SelectorContactoCotizacion from 'components/carrito/SelectorContactoCotizacion.vue'
 import { useCarritoStore } from 'src/stores/carritoStore'
 import { useConfiguracionStore } from 'src/stores/configuracionStore'
 import { useWhatsapp } from 'src/composables/useWhatsapp'
 import { previsualizarCotizacion } from 'src/services/api/cotizacionesServicio'
+import { contactosCotizacion } from 'src/data/sucursalesContacto'
 import 'src/css/pages/carrito.css'
+import 'src/css/comercial.css'
 
 useMeta({ title: 'Carrito de cotizacion | OverCity' })
 
@@ -81,9 +91,18 @@ const enviandoCotizacion = ref(false)
 const actualizandoPrecios = ref(false)
 const errorPrecios = ref('')
 const urlWhatsapp = ref('')
+const contactoSeleccionado = ref(contactosCotizacion[0]?.numero || '')
 let revisionPrecios = 0
-const { abrirWhatsapp } = useWhatsapp(computed(() => configuracionStore.configuracion))
+const { abrirWhatsapp } = useWhatsapp(computed(() => ({
+  ...configuracionStore.configuracion,
+  whatsapp_principal: contactoSeleccionado.value || configuracionStore.configuracion?.whatsapp_principal,
+})))
 
+async function cotizarCon(numero) {
+  contactoSeleccionado.value = numero
+  await nextTick()
+  document.getElementById('formulario-cotizacion')?.requestSubmit()
+}
 async function enviarCotizacion(datosCliente) {
   if (enviandoCotizacion.value || actualizandoPrecios.value || errorPrecios.value) return
   enviandoCotizacion.value = true
@@ -126,7 +145,7 @@ async function actualizarPrecios() {
 }
 
 watch(
-  () => carritoStore.productosCotizacion.map((item) => `${item.id}:${item.cantidad}`).join('|'),
+  () => carritoStore.productosCotizacion.map((item) => `${item.tipo || 'producto'}:${item.id}:${item.cantidad}`).join('|'),
   actualizarPrecios,
   { immediate: true },
 )

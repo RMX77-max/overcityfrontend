@@ -1,8 +1,8 @@
 export function formatearPrecio(valor, moneda = 'Bs') {
-  const numero = Number(valor || 0)
+  const numero = Math.ceil(Number(valor || 0))
 
   return `${moneda} ${new Intl.NumberFormat('es-BO', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   }).format(numero)}`
 }

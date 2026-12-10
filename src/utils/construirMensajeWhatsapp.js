@@ -11,7 +11,11 @@ export function construirMensajeWhatsapp({
     .map((productoCarrito, indice) => {
       const subtotal = productoCarrito.subtotal
 
-      return `${indice + 1}. ${productoCarrito.nombre}
+      const contenidoCombo = productoCarrito.tipo === 'combo' && productoCarrito.componentes?.length
+        ? `\n   Incluye: ${productoCarrito.componentes.map((item) => item.producto).join(', ')}`
+        : ''
+
+      return `${indice + 1}. ${productoCarrito.nombre}${contenidoCombo}
    Cantidad: ${productoCarrito.cantidad}
    Precio unitario: ${formatearPrecio(productoCarrito.precio, moneda)}
    Subtotal: ${formatearPrecio(subtotal, moneda)}`

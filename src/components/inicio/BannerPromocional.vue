@@ -1,5 +1,5 @@
 <template>
-  <section class="banner-promocional">
+  <section v-if="hayBanners" class="banner-promocional">
     <q-carousel
       v-if="hayBanners && usarCarrusel"
       v-model="bannerActivo"
@@ -29,20 +29,13 @@
       />
     </template>
 
-    <div v-else class="banner-promocional__placeholder">
-      <q-icon name="panorama" size="52px" />
-      <div>
-        <span>Banner carrusel principal</span>
-        <strong>Espacio superior para campana destacada</strong>
-        <small>Formato horizontal grande para promociones principales.</small>
-      </div>
-    </div>
   </section>
 </template>
 
 <script setup>
 import { computed, ref, watch } from 'vue'
 import 'src/css/components/banner-promocional.css'
+import 'src/css/comercial.css'
 
 const props = defineProps({
   banners: { type: Array, default: () => [] },

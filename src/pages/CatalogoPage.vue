@@ -71,22 +71,17 @@
         <template v-else>
           <div class="grilla-productos">
             <TarjetaProducto
-              v-for="(producto, indice) in elementosPaginados"
+              v-for="(producto, indice) in productosVisibles"
               :key="producto.id"
               v-revelar="{ efecto: 'subir', retraso: indice * 70 }"
               :producto="producto"
             />
           </div>
 
-          <q-pagination
-            v-if="totalPaginas > 1"
-            :model-value="paginaActual"
-            :max="totalPaginas"
-            direction-links
-            color="primary"
-            class="catalogo-paginacion"
-            @update:model-value="cambiarPagina"
-          />
+          <div v-if="hayMasProductos" ref="sensorCarga" class="catalogo-carga-progresiva" aria-hidden="true">
+            <q-spinner-dots color="primary" size="34px" />
+            <span>Cargando más productos...</span>
+          </div>
         </template>
       </div>
     </section>
@@ -94,14 +89,14 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useMeta } from 'quasar'
 import FiltrosCatalogo from 'components/catalogo/FiltrosCatalogo.vue'
 import TarjetaProducto from 'components/catalogo/TarjetaProducto.vue'
 import { useCatalogoStore } from 'src/stores/catalogoStore'
 import { useCatalogo } from 'src/composables/useCatalogo'
-import { usePaginacion } from 'src/composables/usePaginacion'
 import 'src/css/pages/catalogo.css'
+import 'src/css/comercial.css'
 
 useMeta({ title: 'Catalogo | OverCity' })
 
@@ -138,9 +133,38 @@ const productosOrdenados = computed(() => {
 
   return productos.sort((a, b) => Number(b.destacado) - Number(a.destacado))
 })
-const { paginaActual, totalPaginas, elementosPaginados, cambiarPagina, reiniciarPagina } =
-  usePaginacion(productosOrdenados, 8)
+const cantidadVisible = ref(12)
+const sensorCarga = ref(null)
+let observadorCarga = null
+const productosVisibles = computed(() => productosOrdenados.value.slice(0, cantidadVisible.value))
+const hayMasProductos = computed(() => cantidadVisible.value < productosOrdenados.value.length)
 
-watch([textoBusqueda, categoriaSeleccionada, marcaSeleccionada, precioMaximo, ordenSeleccionado], reiniciarPagina)
+function cargarMasProductos() {
+  if (hayMasProductos.value) cantidadVisible.value += 12
+}
+
+async function observarSensor() {
+  await nextTick()
+  observadorCarga?.disconnect()
+  if (!sensorCarga.value || !hayMasProductos.value) return
+  observadorCarga = new IntersectionObserver(
+    ([entrada]) => {
+      if (entrada?.isIntersecting) cargarMasProductos()
+    },
+    { rootMargin: '280px 0px' },
+  )
+  observadorCarga.observe(sensorCarga.value)
+}
+
+watch(
+  [textoBusqueda, categoriaSeleccionada, marcaSeleccionada, precioMaximo, ordenSeleccionado],
+  () => {
+    cantidadVisible.value = 12
+    observarSensor()
+  },
+)
+watch(hayMasProductos, observarSensor)
+onMounted(observarSensor)
+onBeforeUnmount(() => observadorCarga?.disconnect())
 </script>
 

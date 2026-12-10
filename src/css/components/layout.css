@@ -823,7 +823,28 @@
 .encabezado-overcity__acciones {
   display: flex;
   align-items: center;
+  gap: 8px;
   margin-left: auto;
+}
+
+.encabezado-overcity__carrito {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  color: #ffffff;
+  background: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.encabezado-overcity__carrito:hover {
+  color: #111111;
+  background: #ff9933;
+  transform: translateY(-1px);
 }
 
 .encabezado-overcity__buscar-boton {
@@ -886,19 +907,52 @@
   }
 
   .encabezado-overcity__marca {
-    width: 168px;
-    height: 54px;
+    width: clamp(118px, 38vw, 156px);
+    height: 50px;
   }
 
-  .encabezado-overcity__buscar-boton {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
+  .encabezado-overcity__buscar-boton,
+  .encabezado-overcity__carrito {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
   }
 
   .encabezado-overcity__busqueda {
     top: 64px;
     right: 14px;
   }
+}
+
+@media (max-width: 420px) {
+  .encabezado-overcity__barra {
+    gap: 7px;
+    padding: 0 10px;
+  }
+
+  .encabezado-overcity__menu,
+  .encabezado-overcity__buscar-boton,
+  .encabezado-overcity__carrito {
+    width: 39px;
+    min-width: 39px;
+    height: 39px;
+    min-height: 39px;
+  }
+
+  .encabezado-overcity__marca {
+    width: clamp(105px, 34vw, 132px);
+  }
+
+  .encabezado-overcity__acciones {
+    gap: 5px;
+  }
+}
+.drawer-categorias__cabecera {
+  min-height: 50px;
+  font-weight: 800;
+}
+
+.drawer-categorias__item {
+  padding-left: 30px;
 }

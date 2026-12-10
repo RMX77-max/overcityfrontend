@@ -263,3 +263,12 @@
 .catalogo-paginacion .q-btn {
   color: #ff9933;
 }
+.catalogo-carga-progresiva {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #687080;
+  font-weight: 700;
+}
