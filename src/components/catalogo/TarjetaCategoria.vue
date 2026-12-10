@@ -43,6 +43,7 @@ const props = defineProps({
 const imagenesPorCategoria = [
   { claves: ['laptop gamer', 'laptops gamer', 'laptop gaming', 'gaming'], imagen: imagenLaptopGaming },
   { claves: ['laptop estudio', 'laptops estudio', 'estudio'], imagen: imagenLaptopEstudio },
+  { claves: ['laptop', 'laptops', 'portatil', 'portatiles', 'notebook', 'notebooks'], imagen: imagenLaptopEstudio },
   { claves: ['accesorio', 'accesorios'], imagen: imagenAccesorios },
   { claves: ['adaptador', 'adaptadores'], imagen: imagenAdaptador },
   { claves: ['auricular', 'auriculares'], imagen: imagenAuriculares },
